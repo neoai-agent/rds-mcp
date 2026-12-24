@@ -1,15 +1,27 @@
 """CLI for RDS MCP server."""
 import os
+
+# LiteLLM writes INFO logs to stdout, which corrupts MCP JSON-RPC over stdio.
+os.environ.setdefault("LITELLM_LOG", "ERROR")
+
 import anyio
 import argparse
 import logging
 from typing import Optional
-from dotenv import load_dotenv
+from dotenv import find_dotenv, load_dotenv
 from rds_mcp.server import RDSMCPServer
 from rds_mcp.client import RDSClientConfig, AWSClientManager
 
-# Load environment variables from .env file if it exists
-load_dotenv()
+# Prefer a project .env from the working directory, then package defaults.
+# Never override credentials already present in the process environment.
+_cwd_dotenv = find_dotenv(usecwd=True)
+if _cwd_dotenv:
+    load_dotenv(_cwd_dotenv, override=False)
+load_dotenv(override=False)
+
+logging.getLogger("LiteLLM").setLevel(logging.ERROR)
+logging.getLogger("LiteLLM Router").setLevel(logging.ERROR)
+logging.getLogger("LiteLLM Proxy").setLevel(logging.ERROR)
 
 logger = logging.getLogger('rds_mcp')
 

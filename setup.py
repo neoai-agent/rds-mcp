@@ -6,8 +6,9 @@ setup(
     packages=find_packages(),
     install_requires=[
         "mcp-server==0.1.4",
-        "boto3==1.40.0",
-        "anyio==4.5.0",
+        "mcp==1.30.0",
+        "boto3==1.45.8",
+        "anyio==4.16.0",
         "litellm==1.115.0",
         "backoff==2.2.0",
     ],
