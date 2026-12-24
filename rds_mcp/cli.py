@@ -28,7 +28,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="ECS MCP Server")
     parser.add_argument("--host", default="localhost", type=str, help="Custom host for the server")
     parser.add_argument("--port", default=8000, type=int, help="Custom port for the server")
-    parser.add_argument("--model", default="openai/gpt-4o-mini", type=str, help="OpenAI model to use")
+    parser.add_argument("--model", default="openai/gpt-6-luna", type=str, help="OpenAI model to use")
     parser.add_argument("--openai-api-key", type=str, required=True, help="OpenAI API key")
     parser.add_argument("--access-key", type=str, help="AWS Access Key (optional when using IAM roles)")
     parser.add_argument("--secret-access-key", type=str, help="AWS Secret Access Key (optional when using IAM roles)")

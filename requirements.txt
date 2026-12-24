@@ -2,7 +2,7 @@
 mcp-server==0.1.4
 boto3==1.40.0
 anyio==4.5.0
-litellm==1.75.0
+litellm==1.115.0
 backoff==2.2.0
 
 # AWS SDK

@@ -208,8 +208,8 @@ class RDSClient:
                     {"role": "system", "content": "You are a helpful assistant that finds the best matching RDS instance name. Always respond with valid JSON."},
                     {"role": "user","content": prompt}
                 ],
-                max_tokens=500,
-                temperature=0.1,
+                reasoning_effort="none",
+                max_completion_tokens=500,
                 response_format={"type": "json_object"}
             )
 
